@@ -16,12 +16,12 @@ namespace _Project.Code.Gameplay.Combat
 
         void OnEnable()
         {
-            EventManager.Instance.Blinded += OnBlinded;
+            EventManager.Instance.OnBlinded += OnBlinded;
         }
 
         void OnDisable()
         {
-            EventManager.Instance.Blinded -= OnBlinded;
+            EventManager.Instance.OnBlinded -= OnBlinded;
         }
 
 

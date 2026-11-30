@@ -75,7 +75,7 @@ namespace _Project.Code.Enemy
         }
         IEnumerator EnemyPathCheck()
         {
-            WaitForSeconds frameCheckTime = new WaitForSeconds(0.5f);
+            WaitForSeconds frameCheckTime = new WaitForSeconds(0.3f);
 
             while (!_isDead)
             {
@@ -99,7 +99,6 @@ namespace _Project.Code.Enemy
                 }
                 yield return frameCheckTime;
             }
-
         }
 
         void ChasePlayer()

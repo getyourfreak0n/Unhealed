@@ -5,11 +5,23 @@ namespace _Project.Code.Gameplay
 {
     public class EventManager : SingletonBase<EventManager>
     {
-        public event Action Blinded;
+        public event Action OnEnemySpawned;
+        public event Action OnEnemyDeath;
+        public event Action OnBlinded;
         
         public void TriggerBlinded()
         {
-            Blinded?.Invoke();
+            OnBlinded?.Invoke();
+        }
+
+        public void TriggerEnemyDeath()
+        {
+            OnEnemyDeath?.Invoke();
+        }
+
+        public void TriggerEnemySpawned()
+        {
+            OnEnemySpawned?.Invoke();
         }
     }
 }
