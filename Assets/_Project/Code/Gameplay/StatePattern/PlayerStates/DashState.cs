@@ -37,7 +37,7 @@ namespace _Project.Code.Gameplay.StatePattern.PlayerStates
         
         void PlayerRotation()
         {
-            if (_player.LookInputX != 0f && Mathf.Abs(_player.LookInputX) > _player.mouseRigidity)
+            if (_player.LookInputX != 0f && Mathf.Abs(_player.LookInputX) > _player.MouseRigidity)
             {
                 _player.RotateVector = new Vector3( 0, _player.LookInputX, 0);
             }
@@ -46,7 +46,7 @@ namespace _Project.Code.Gameplay.StatePattern.PlayerStates
                 _player.RotateVector = Vector3.zero;
             }
             
-            _player.transform.Rotate( _player.mouseSensitivity * _player.RotateVector);
+            _player.transform.Rotate( _player.MouseSensitivity * _player.RotateVector);
         }
     }
 }

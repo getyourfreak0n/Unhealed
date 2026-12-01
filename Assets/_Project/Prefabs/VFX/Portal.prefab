@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 82308453620378873}
   - component: {fileID: 4391062205734140960}
   - component: {fileID: 987394892534292743}
+  - component: {fileID: 363441646498730869}
   m_Layer: 0
   m_Name: Portal
   m_TagString: Untagged
@@ -121,3 +122,15 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
+--- !u!114 &363441646498730869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3329788565119390459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4be482f5178ab045b087d0e6b2d6240, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PortalLogic

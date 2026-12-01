@@ -3,7 +3,6 @@ using _Project.Code.Audio;
 using _Project.Code.Gameplay.StatePattern;
 using _Project.Code.Gameplay.StatePattern.PlayerStates;
 using UnityEngine;
-using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
 namespace _Project.Code.Player
@@ -23,14 +22,16 @@ namespace _Project.Code.Player
         
         #region SerializedFields
 
-        [field:SerializeField] public float maxSpeed { get; private set; } = 10f;
-        [field:SerializeField] public float acceleration { get; private set; } = 5f; 
-        [field:SerializeField] public float deceleration { get; private set; } = 5f;
-        [field:SerializeField] public float gravity { get; private set; } = -9.4f;
+        [SerializeField] private GameObject painHUD;
+        [SerializeField] private float painTime;
+        [field:SerializeField] public float MaxSpeed { get; private set; } = 10f;
+        [field:SerializeField] public float Acceleration { get; private set; } = 5f; 
+        [field:SerializeField] public float Deceleration { get; private set; } = 5f;
+        [field:SerializeField] public float Gravity { get; private set; } = -9.4f;
         [SerializeField] private float dashTime = 1f;
         [SerializeField] private AudioClip dashAudio;
-        [field:SerializeField,Range(0f,1f)] public float mouseSensitivity { get; private set; }= 0.2f;
-        [field:SerializeField,Range(0f,0.05f)] public float mouseRigidity { get; private set; }= 0.03f;
+        [field:SerializeField,Range(0f,1f)] public float MouseSensitivity { get; private set; }= 0.2f;
+        [field:SerializeField,Range(0f,0.05f)] public float MouseRigidity { get; private set; }= 0.03f;
         [SerializeField] private float dashCooldown = 0.5f;
         [SerializeField] AudioClip tookDamage;
         #endregion
@@ -50,11 +51,12 @@ namespace _Project.Code.Player
         
         //Dash
         public float StartTime {get; set;}
-        float LastDashTime;   
+        float _lastDashTime;   
         
         #endregion
 
         int _health = 8;
+        private Coroutine _pain;
 
         void Awake()
         {
@@ -71,7 +73,7 @@ namespace _Project.Code.Player
 
         void Start()
         {
-            LastDashTime = Time.time;
+            _lastDashTime = Time.time;
             StateMachine.InitializeState(DefaultState);
         }
 
@@ -109,9 +111,9 @@ namespace _Project.Code.Player
         {
             if (isDashing)
             { 
-                if (Time.time > LastDashTime + dashCooldown) 
+                if (Time.time > _lastDashTime + dashCooldown) 
                 {
-                        LastDashTime = Time.time;
+                        _lastDashTime = Time.time;
                         StateMachine.ChangeState(DashState);
                 } 
             }    
@@ -120,12 +122,27 @@ namespace _Project.Code.Player
         public void TakeDamage(int damage)
         {
             _health -= damage;
+            
+            _pain ??= StartCoroutine(PainHUD());
             AudioManager.Instance.PlaySound(tookDamage, 0.9f, 0.95f, 1.05f);
             
             if (_health <= 0)
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().name);
             }
-        } 
+        }
+
+        IEnumerator PainHUD()
+        {
+            var shotTime = Time.time;
+            
+            while (Time.time < shotTime + painTime)
+            {
+                painHUD.SetActive(true);
+                yield return null;
+            }
+            painHUD.SetActive(false);
+            _pain  = null;
+        }
     }
 }

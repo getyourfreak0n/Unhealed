@@ -210,10 +210,10 @@ MonoBehaviour:
   categories: []
   uiBounds:
     serializedVersion: 2
-    x: 0
-    y: -2552
-    width: 2073
-    height: 2638
+    x: 1064
+    y: -2611
+    width: 1034
+    height: 1782
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -911,7 +911,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Vector2, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"x":0.20000000298023225,"y":0.6000000238418579}'
+      m_SerializableObject: '{"x":0.10000000149011612,"y":0.5}'
     m_Space: -1
   m_Property:
     name: Delay
