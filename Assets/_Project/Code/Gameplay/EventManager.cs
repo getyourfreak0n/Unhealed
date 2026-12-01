@@ -1,12 +1,13 @@
 using System;
 using _Project.Code.Core.Singleton;
+using _Project.Code.Enemy;
 
 namespace _Project.Code.Gameplay
 {
     public class EventManager : SingletonBase<EventManager>
     {
-        public event Action OnEnemySpawned;
-        public event Action OnEnemyDeath;
+        public event Action<EnemyController> EnemySpawned;
+        public event Action<EnemyController> EnemyDeath;
         public event Action OnBlinded;
         
         public void TriggerBlinded()
@@ -14,14 +15,14 @@ namespace _Project.Code.Gameplay
             OnBlinded?.Invoke();
         }
 
-        public void TriggerEnemyDeath()
+        public void TriggerEnemyDeath(EnemyController enemy)
         {
-            OnEnemyDeath?.Invoke();
+            EnemyDeath?.Invoke(enemy);
         }
 
-        public void TriggerEnemySpawned()
+        public void TriggerEnemySpawned(EnemyController enemy)
         {
-            OnEnemySpawned?.Invoke();
+            EnemySpawned?.Invoke(enemy);
         }
     }
 }

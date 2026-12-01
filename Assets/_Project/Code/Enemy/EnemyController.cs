@@ -1,11 +1,13 @@
-
+using System;
 using System.Collections;
 using _Project.Code.Audio;
+using _Project.Code.Gameplay;
 using _Project.Code.Gameplay.Combat;
 using _Project.Code.ScriptableObjects.EnemySO.Stats;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 namespace _Project.Code.Enemy
 {
@@ -21,7 +23,7 @@ namespace _Project.Code.Enemy
         [SerializeField] private GameObject blindingPrefab;
         [SerializeField] private Transform firePoint;
         [SerializeField] private GameObject player;
-        [SerializeField] private Transform[] FirePoints;
+        [SerializeField] private Transform[] firePoints;
 
         NavMeshAgent _agent;
         CinemachineImpulseSource _impulse;
@@ -56,11 +58,18 @@ namespace _Project.Code.Enemy
 
         void Start()
         {
+            EventManager.Instance.TriggerEnemySpawned(this);
             StatsInitializer();
             RandomizeStats();
             StartCoroutine(EnemyPathCheck());
             StartCoroutine(EnemyShotCheck());
         }
+
+        private void OnDestroy()
+        {
+            EventManager.Instance.TriggerEnemyDeath(this);
+        }
+
         IEnumerator EnemyShotCheck()
         {
             WaitForSeconds shotCheckTime = new WaitForSeconds(0.1f);
@@ -210,8 +219,8 @@ namespace _Project.Code.Enemy
         {
             WaitForSeconds wait = new WaitForSeconds(5f);
 
-            int randomIndex = Random.Range(0, FirePoints.Length);
-            Transform selectedFirePoint = FirePoints[randomIndex];
+            int randomIndex = Random.Range(0, firePoints.Length);
+            Transform selectedFirePoint = firePoints[randomIndex];
 
             selectedFirePoint.LookAt(player.transform);
             
