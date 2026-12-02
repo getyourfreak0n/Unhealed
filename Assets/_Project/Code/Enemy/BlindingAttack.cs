@@ -1,5 +1,5 @@
 using System.Collections;
-using _Project.Code.Gameplay;
+using _Project.Code.Gameplay.Managers;
 using _Project.Code.Player;
 using _Project.Code.ScriptableObjects.EnemySO.Attacks;
 using UnityEngine;
@@ -11,6 +11,7 @@ namespace _Project.Code.Enemy
         [SerializeField] EnemyAttackSO so;
         
         Rigidbody _rb;
+        EventManager _eventManager;
 
         int _damage;
         bool _hasEffect;
@@ -24,6 +25,7 @@ namespace _Project.Code.Enemy
         {
             Initializer();
             StartCoroutine(Attack());
+            _eventManager = EventManager.Instance;
             Destroy(gameObject, 5f);
         } 
 
@@ -33,7 +35,7 @@ namespace _Project.Code.Enemy
             {
                 if (_hasEffect)
                 {
-                    EventManager.Instance.TriggerBlinded();
+                    _eventManager.TriggerBlinded();
                 }   
                 player.TakeDamage(_damage);
             }

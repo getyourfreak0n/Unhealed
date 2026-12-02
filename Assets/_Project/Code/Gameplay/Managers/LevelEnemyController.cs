@@ -1,25 +1,41 @@
 using System.Collections.Generic;
-using _Project.Code.Core.Singleton;
 using _Project.Code.Enemy;
 using UnityEngine;
 
-namespace _Project.Code.Gameplay
+namespace _Project.Code.Gameplay.Managers
 {
-    public class LevelEnemyController : SingletonBase<LevelEnemyController>
+    public class LevelEnemyController : MonoBehaviour
     {
+        public static LevelEnemyController  Instance;
+        
         [SerializeField] private GameObject portal;
         
+        private EventManager _eventManager;
         private List<EnemyController> _enemiesAlive = new List<EnemyController>();
-        
-        private void Start()
+
+        void Awake()
         {
-            EventManager.Instance.EnemySpawned += OnEnemySpawned;
-            EventManager.Instance.EnemyDeath += OnEnemyDeath;
+            if (Instance != this && Instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+            
+            _eventManager = EventManager.Instance;
+        }
+
+        private void OnEnable()
+        {
+            _eventManager.EnemySpawned += OnEnemySpawned;
+            _eventManager.EnemyDeath += OnEnemyDeath;
         }
 
         private void OnDisable()
         {
-            EventManager.Instance.EnemySpawned -= OnEnemySpawned;
+            _eventManager.EnemySpawned -= OnEnemySpawned;
+            _eventManager.EnemyDeath -= OnEnemyDeath;
         }
 
         void OnEnemySpawned(EnemyController enemy)
@@ -35,6 +51,7 @@ namespace _Project.Code.Gameplay
 
             if (_enemiesAlive.Count == 0)
             {
+                if(portal == null)return;
                 portal.SetActive(true);
             }
         }

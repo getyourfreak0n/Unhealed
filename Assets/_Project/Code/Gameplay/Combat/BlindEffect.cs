@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using _Project.Code.Gameplay.Managers;
 
 namespace _Project.Code.Gameplay.Combat
 {
@@ -10,18 +11,24 @@ namespace _Project.Code.Gameplay.Combat
         [SerializeField] float sphereRadius = 1;
         [SerializeField] float blindDuration = 5f;
 
+        private EventManager _eventManager;
         private float _shotTime;
 
         Coroutine _blinded;
 
+        void Awake()
+        {
+            _eventManager = EventManager.Instance;
+        }
+
         void OnEnable()
         {
-            EventManager.Instance.OnBlinded += OnBlinded;
+            _eventManager.OnBlinded += OnBlinded;
         }
 
         void OnDisable()
         {
-            EventManager.Instance.OnBlinded -= OnBlinded;
+            _eventManager.OnBlinded -= OnBlinded;
         }
 
 

@@ -1,16 +1,23 @@
+using _Project.Code.Gameplay.Managers;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace _Project.Code.Gameplay
 {
     public class DeathLogic : MonoBehaviour
     {
+        private LevelManager _levelManager;
+
+        void Start()
+        {
+            _levelManager = LevelManager.Instance;
+        }
+
         void OnTriggerEnter(Collider other)
         {
             if (other.gameObject.CompareTag("Player"))
             {
                 Destroy(gameObject);
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                _levelManager.ReloadScene();
             }
         }
     }

@@ -1,15 +1,23 @@
-using _Project.Code.Core.Singleton;
 using UnityEngine;
 
 namespace _Project.Code.Audio
 {
-   public class AudioManager : SingletonBase<AudioManager>
+   public class AudioManager : MonoBehaviour
    {
-      public AudioSource AudioSource { get; private set; }
+      public static AudioManager Instance;
 
-      protected override void Awake()
+      AudioSource AudioSource { get; set; }
+
+      void Awake()
       {
-         base.Awake();
+         if (Instance != this && Instance != null)
+         {
+               Destroy(gameObject);
+               return;
+         }
+
+         Instance = this;
+         
          AudioSource = GetComponent<AudioSource>();
       }
 

@@ -1,7 +1,7 @@
 using System.Collections;
 using _Project.Code.Audio;
-using _Project.Code.Gameplay;
 using _Project.Code.Gameplay.Combat;
+using _Project.Code.Gameplay.Managers;
 using _Project.Code.ScriptableObjects.EnemySO.Stats;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -24,6 +24,7 @@ namespace _Project.Code.Enemy
         [SerializeField] private GameObject player;
         [SerializeField] private Transform[] firePoints;
 
+        EventManager _eventManager;
         NavMeshAgent _agent;
         CinemachineImpulseSource _impulse;
         SkinnedMeshRenderer _renderer;
@@ -32,6 +33,7 @@ namespace _Project.Code.Enemy
         Coroutine _normalAttack;
         Coroutine _blindingAttack;
         
+        AudioManager _audioManager;
         AudioClip _damageClip;
         EnemyType _type;
         float _health;
@@ -51,13 +53,15 @@ namespace _Project.Code.Enemy
             _agent = GetComponent<NavMeshAgent>();
             _impulse = GetComponent<CinemachineImpulseSource>();
             _animator = GetComponent<Animator>();
+            _eventManager  = EventManager.Instance;
             
             _agent.updateRotation = false;
         }
 
         void Start()
         {
-            EventManager.Instance.TriggerEnemySpawned(this);
+            _audioManager = AudioManager.Instance;
+            _eventManager.TriggerEnemySpawned(this);
             StatsInitializer();
             RandomizeStats();
             StartCoroutine(EnemyPathCheck());
@@ -66,7 +70,7 @@ namespace _Project.Code.Enemy
 
         private void OnDestroy()
         {
-            EventManager.Instance.TriggerEnemyDeath(this);
+            _eventManager.TriggerEnemyDeath(this);
         }
 
         IEnumerator EnemyShotCheck()
@@ -153,7 +157,7 @@ namespace _Project.Code.Enemy
 
         public void DamageSFX()
         {
-            AudioManager.Instance.PlaySound(_damageClip, 0.5f, 0.3f, 0.5f);
+            _audioManager.PlaySound(_damageClip, 0.5f, 0.3f, 0.5f);
         }
 
         public void HitVFX(Vector3 hitPoint, Vector3 hitDirection)

@@ -51,7 +51,8 @@ namespace _Project.Code.Player
         
         //Dash
         public float StartTime {get; set;}
-        float _lastDashTime;   
+        float _lastDashTime;  
+        AudioManager _audioManager;
         
         #endregion
 
@@ -74,6 +75,7 @@ namespace _Project.Code.Player
         void Start()
         {
             _lastDashTime = Time.time;
+            _audioManager = AudioManager.Instance;
             StateMachine.InitializeState(DefaultState);
         }
 
@@ -95,7 +97,7 @@ namespace _Project.Code.Player
         
         public IEnumerator Dash()
         {
-            AudioManager.Instance.PlaySound(dashAudio, 1.1f, 0.55f, 0.8f);
+            _audioManager.PlaySound(dashAudio, 1.1f, 0.55f, 0.8f);
 
             while (Time.time < dashTime + StartTime)
             {
@@ -114,7 +116,7 @@ namespace _Project.Code.Player
                 if (Time.time > _lastDashTime + dashCooldown) 
                 {
                         _lastDashTime = Time.time;
-                        StateMachine.ChangeState(DashState);
+                        //StateMachine.ChangeState(DashState);
                 } 
             }    
         }
@@ -124,7 +126,7 @@ namespace _Project.Code.Player
             _health -= damage;
             
             _pain ??= StartCoroutine(PainHUD());
-            AudioManager.Instance.PlaySound(tookDamage, 0.9f, 0.95f, 1.05f);
+            _audioManager.PlaySound(tookDamage, 0.9f, 0.95f, 1.05f);
             
             if (_health <= 0)
             {

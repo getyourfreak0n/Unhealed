@@ -1,4 +1,3 @@
-using _Project.Code.Core.Singleton;
 using _Project.Code.Gameplay.Combat;
 using _Project.Code.Player;
 using UnityEngine;
@@ -6,15 +5,23 @@ using UnityEngine.InputSystem;
 
 namespace _Project.Input
 {
-    public class InputManager : SingletonBase<InputManager>
+    public class InputManager : MonoBehaviour
     {
+        private static InputManager Instance;
+        
         NewInputActions _actions;
         PlayerController _player;
         PlayerShooter _playerShooter;
 
-        protected override void Awake()
+        void Awake()
         {
-            base.Awake();
+            if (Instance != this && Instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
             _actions = new NewInputActions();
             _player = FindAnyObjectByType<PlayerController>();
             _playerShooter = FindAnyObjectByType<PlayerShooter>();

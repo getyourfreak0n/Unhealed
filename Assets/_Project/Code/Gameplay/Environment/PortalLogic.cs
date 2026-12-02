@@ -5,11 +5,18 @@ namespace _Project.Code.Gameplay.Environment
 {
     public class PortalLogic : MonoBehaviour
     {
-        private void OnCollisionEnter(Collision other)
+        private LevelManager _levelManager;
+
+        void Start()
         {
-            if (other.gameObject.CompareTag("Player"))
+            _levelManager = LevelManager.Instance;
+        }
+
+        void OnTriggerExit(Collider other)
+        {
+            if (other.CompareTag("Player"))
             {
-                LevelManager.Instance.NextLevel();
+                _levelManager.LevelTwo();
             }
         }
     }

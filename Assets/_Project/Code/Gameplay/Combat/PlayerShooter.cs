@@ -10,6 +10,8 @@ namespace _Project.Code.Gameplay.Combat
 {
     public class PlayerShooter : MonoBehaviour
     {
+        static readonly int IsShooting = Animator.StringToHash("isShooting");
+
         //serialized fields
         [field:SerializeField] public Transform crosshair {get; private set;}
         [field:SerializeField] public WeaponsSO[] _weaponsSO { get; set; }
@@ -32,16 +34,17 @@ namespace _Project.Code.Gameplay.Combat
         public float FireDistance {get; set;}
         
         //states
-        StateMachine _stateMachine;
+        public static StateMachine StateMachine;
+        public static ShotgunState ShotgunState;
         PistolState _pistolState;
-        ShotgunState _shotgunState;
         IState _defaultState;
+        AudioManager _audioManager;
         
         void Awake()
         {
-            _stateMachine = new StateMachine();
+            StateMachine = new StateMachine();
             _pistolState = new PistolState(this);
-            _shotgunState = new ShotgunState(this);
+            ShotgunState = new ShotgunState(this);
             _defaultState = _pistolState;
             
             EnemyLayer = LayerMask.GetMask("Enemy");
@@ -49,15 +52,15 @@ namespace _Project.Code.Gameplay.Combat
             _tiltAxis = GetComponentInChildren<CinemachinePanTilt>();
         }
         
-
         void Start()
         {
-            _stateMachine.InitializeState(_defaultState);
+            _audioManager = AudioManager.Instance;
+            StateMachine.InitializeState(_defaultState);
         }
 
         void Update()
         {
-            _stateMachine._currentState.FrameUpdate();
+            StateMachine._currentState.FrameUpdate();
         }
         
         
@@ -65,11 +68,11 @@ namespace _Project.Code.Gameplay.Combat
         {
             if (RateOfFire()) return;
 
-            if (_stateMachine._currentState is PistolState pistol)
+            if (StateMachine._currentState is PistolState pistol)
             {
                 pistol.DamageHitscan();
             }
-            else if (_stateMachine._currentState is ShotgunState shotgun)
+            else if (StateMachine._currentState is ShotgunState shotgun)
             {
                 shotgun.DamageHitscan();
             }
@@ -77,8 +80,8 @@ namespace _Project.Code.Gameplay.Combat
             EffectsHitscan();
             StartCoroutine(Recoil());
             
-            Animator.SetTrigger("isShooting");
-            AudioManager.Instance.PlaySound(_weaponsSO[CurrentWeapon].clip, 0.6f, 0.85f, 1.15f );
+            Animator.SetTrigger(IsShooting);
+            _audioManager.PlaySound(_weaponsSO[CurrentWeapon].clip, 0.6f, 0.85f, 1.15f );
         }
         
 
