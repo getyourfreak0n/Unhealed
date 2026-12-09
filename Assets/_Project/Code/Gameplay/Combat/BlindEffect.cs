@@ -18,20 +18,26 @@ namespace _Project.Code.Gameplay.Combat
 
         void Awake()
         {
-            _eventManager = EventManager.Instance;
+            _eventManager = EventManager.GetInstance();
         }
 
         void OnEnable()
         {
-            _eventManager.OnBlinded += OnBlinded;
+            if (_eventManager != null)
+            {
+                _eventManager.OnBlinded += OnBlinded;
+                                
+            }
         }
 
         void OnDisable()
         {
-            _eventManager.OnBlinded -= OnBlinded;
+            if (_eventManager != null)
+            {
+                _eventManager.OnBlinded -= OnBlinded;
+            }
         }
-
-
+        
         void OnBlinded()
         {
             _shotTime = Time.time;

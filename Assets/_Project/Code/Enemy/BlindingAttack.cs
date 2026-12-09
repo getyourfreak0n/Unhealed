@@ -25,7 +25,7 @@ namespace _Project.Code.Enemy
         {
             Initializer();
             StartCoroutine(Attack());
-            _eventManager = EventManager.Instance;
+            _eventManager = EventManager.GetInstance();
             Destroy(gameObject, 5f);
         } 
 

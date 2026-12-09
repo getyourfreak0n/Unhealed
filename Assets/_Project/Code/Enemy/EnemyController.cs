@@ -53,24 +53,19 @@ namespace _Project.Code.Enemy
             _agent = GetComponent<NavMeshAgent>();
             _impulse = GetComponent<CinemachineImpulseSource>();
             _animator = GetComponent<Animator>();
-            _eventManager  = EventManager.Instance;
             
             _agent.updateRotation = false;
         }
 
         void Start()
         {
-            _audioManager = AudioManager.Instance;
+            _eventManager  = EventManager.GetInstance();
+            _audioManager = AudioManager.GetInstance();
             _eventManager.TriggerEnemySpawned(this);
             StatsInitializer();
             RandomizeStats();
             StartCoroutine(EnemyPathCheck());
             StartCoroutine(EnemyShotCheck());
-        }
-
-        private void OnDestroy()
-        {
-            _eventManager.TriggerEnemyDeath(this);
         }
 
         IEnumerator EnemyShotCheck()
@@ -130,6 +125,7 @@ namespace _Project.Code.Enemy
             if (_health <= 0f)
             {
                 _isDead = true;
+                _eventManager.TriggerEnemyDeath(this);
                 StartCoroutine(OnDeath());
             }
         }

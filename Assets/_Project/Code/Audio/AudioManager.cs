@@ -1,31 +1,22 @@
+using _Project.Code.Core;
 using UnityEngine;
 
 namespace _Project.Code.Audio
 {
-   public class AudioManager : MonoBehaviour
+   public class AudioManager : MonoBehaviourSingleton<AudioManager>
    {
-      public static AudioManager Instance;
-
-      AudioSource AudioSource { get; set; }
+      private AudioSource _audioSource;
 
       void Awake()
       {
-         if (Instance != this && Instance != null)
-         {
-               Destroy(gameObject);
-               return;
-         }
-
-         Instance = this;
-         
-         AudioSource = GetComponent<AudioSource>();
+         _audioSource = GetComponent<AudioSource>();
       }
 
       public void PlaySound(AudioClip clip,  float volume, float lowPitch, float highPitch)
       {
-         AudioSource.clip = clip;
-         AudioSource.pitch = Random.Range(lowPitch, highPitch);
-         AudioSource.PlayOneShot(AudioSource.clip, volume);
+         _audioSource.clip = clip;
+         _audioSource.pitch = Random.Range(lowPitch, highPitch);
+         _audioSource.PlayOneShot(_audioSource.clip, volume);
       }
    }
 }

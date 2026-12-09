@@ -1,29 +1,21 @@
 using System.Collections.Generic;
+using _Project.Code.Core;
 using _Project.Code.Enemy;
 using UnityEngine;
 
 namespace _Project.Code.Gameplay.Managers
 {
-    public class LevelEnemyController : MonoBehaviour
+    public class LevelEnemyController : MonoBehaviourSingleton<LevelEnemyController>
     {
-        public static LevelEnemyController  Instance;
-        
         [SerializeField] private GameObject portal;
         
         private EventManager _eventManager;
         private List<EnemyController> _enemiesAlive = new List<EnemyController>();
 
+
         void Awake()
         {
-            if (Instance != this && Instance != null)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
-            
-            _eventManager = EventManager.Instance;
+            _eventManager = EventManager.GetInstance();
         }
 
         private void OnEnable()

@@ -54,7 +54,7 @@ namespace _Project.Code.Gameplay.Combat
         
         void Start()
         {
-            _audioManager = AudioManager.Instance;
+            _audioManager = AudioManager.GetInstance();
             StateMachine.InitializeState(_defaultState);
         }
 

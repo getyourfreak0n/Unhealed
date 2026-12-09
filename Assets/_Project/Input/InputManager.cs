@@ -1,3 +1,4 @@
+using _Project.Code.Core;
 using _Project.Code.Gameplay.Combat;
 using _Project.Code.Player;
 using UnityEngine;
@@ -5,26 +6,17 @@ using UnityEngine.InputSystem;
 
 namespace _Project.Input
 {
-    public class InputManager : MonoBehaviour
+    public class InputManager : MonoBehaviourSingleton<InputManager>
     {
-        private static InputManager Instance;
-        
         NewInputActions _actions;
         PlayerController _player;
         PlayerShooter _playerShooter;
-
+        
         void Awake()
         {
-            if (Instance != this && Instance != null)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
-            _actions = new NewInputActions();
-            _player = FindAnyObjectByType<PlayerController>();
-            _playerShooter = FindAnyObjectByType<PlayerShooter>();
+                _actions = new NewInputActions();
+                _player = FindAnyObjectByType<PlayerController>();
+                _playerShooter = FindAnyObjectByType<PlayerShooter>();
         }
 
         void OnEnable()
@@ -37,6 +29,7 @@ namespace _Project.Input
             _actions.Player.Look.performed += OnLookPerformed;
             _actions.Player.Look.canceled += OnLookCanceled;
             _actions.Player.Shoot.performed += OnShootPerformed;
+
         }
         void OnDisable()
         {

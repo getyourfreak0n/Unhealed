@@ -9,7 +9,7 @@ namespace _Project.Code.Gameplay
 
         void Start()
         {
-            _levelManager = LevelManager.Instance;
+            _levelManager = LevelManager.GetInstance();
         }
 
         void OnTriggerEnter(Collider other)

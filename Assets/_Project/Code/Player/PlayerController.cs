@@ -61,6 +61,7 @@ namespace _Project.Code.Player
 
         void Awake()
         {
+            DontDestroyOnLoad(gameObject);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             
@@ -68,14 +69,15 @@ namespace _Project.Code.Player
             StateMachine = new StateMachine();
             DefaultState = new DefaultState(this);
             DashState = new DashState(this);
-            
+
             CharacterController = GetComponent<CharacterController>();
+            //DontDestroyOnLoad(gameObject);
         }
 
         void Start()
         {
             _lastDashTime = Time.time;
-            _audioManager = AudioManager.Instance;
+            _audioManager = AudioManager.GetInstance();
             StateMachine.InitializeState(DefaultState);
         }
 
