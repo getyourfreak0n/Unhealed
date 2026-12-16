@@ -3,6 +3,7 @@ using _Project.Code.Audio;
 using _Project.Code.Gameplay.StatePattern;
 using _Project.Code.Gameplay.StatePattern.PlayerStates;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace _Project.Code.Player
@@ -11,6 +12,7 @@ namespace _Project.Code.Player
     {
         #region References
 
+        [SerializeField] UniversalRendererData _rendererData;
         public CharacterController CharacterController {get; private set;}
         
         // State Machine 
@@ -78,6 +80,8 @@ namespace _Project.Code.Player
             _lastDashTime = Time.time;
             _audioManager = AudioManager.GetInstance();
             StateMachine.InitializeState(DefaultState);
+            
+            //_rendererData.rendererFeatures[1].SetActive(false);
         }
 
         void Update()

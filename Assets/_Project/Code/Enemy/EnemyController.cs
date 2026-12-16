@@ -32,15 +32,15 @@ namespace _Project.Code.Enemy
         Coroutine _flickerCoroutine;
         Coroutine _normalAttack;
         Coroutine _blindingAttack;
-        
+
+        RuntimeAnimatorController _controller;
         AudioManager _audioManager;
+        BoxCollider _collider;
         AudioClip _damageClip;
         EnemyType _type;
         float _health;
         float _moveSpeed;
         bool _hasEffect;
-        BoxCollider _collider;
-        RuntimeAnimatorController _controller;
         public float Damage { get; set; }
         
         bool _isSeen;
@@ -64,6 +64,8 @@ namespace _Project.Code.Enemy
             _eventManager.TriggerEnemySpawned(this);
             StatsInitializer();
             RandomizeStats();
+            
+            
             StartCoroutine(EnemyPathCheck());
             StartCoroutine(EnemyShotCheck());
         }
@@ -90,7 +92,8 @@ namespace _Project.Code.Enemy
 
                 if (!_isSeen)
                 {
-                    NavMesh.SamplePosition(player.transform.position, out NavMeshHit hit,1f, NavMesh.AllAreas);
+                    NavMesh.SamplePosition(player.transform.position, out NavMeshHit hit,1f, 
+                        NavMesh.AllAreas);
                     if ((hit.mask & _agent.areaMask) != 0)
                     {
                         _isSeen = true;
@@ -102,7 +105,6 @@ namespace _Project.Code.Enemy
                 {
                     ChasePlayer();
                     EnemyRotator();
-                    
                 }
                 yield return frameCheckTime;
             }
