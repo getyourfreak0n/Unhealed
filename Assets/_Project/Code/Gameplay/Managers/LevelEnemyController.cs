@@ -9,25 +9,32 @@ namespace _Project.Code.Gameplay.Managers
     {
         [SerializeField] private GameObject portal;
         
-        private EventManager _eventManager;
+        private EventManager _event;
         private List<EnemyController> _enemiesAlive = new List<EnemyController>();
 
 
         void Awake()
         {
-            _eventManager = EventManager.GetInstance();
+            _event = EventManager.GetInstance();
         }
 
         private void OnEnable()
         {
-            _eventManager.EnemySpawned += OnEnemySpawned;
-            _eventManager.EnemyDeath += OnEnemyDeath;
+            _event.EnemySpawned += OnEnemySpawned;
+            _event.EnemyDeath += OnEnemyDeath;
+            _event.LevelChange += OnLevelChange;
         }
 
         private void OnDisable()
         {
-            _eventManager.EnemySpawned -= OnEnemySpawned;
-            _eventManager.EnemyDeath -= OnEnemyDeath;
+            _event.EnemySpawned -= OnEnemySpawned;
+            _event.EnemyDeath -= OnEnemyDeath;
+            _event.LevelChange -= OnLevelChange;
+        }
+
+        void OnLevelChange()
+        {
+            _enemiesAlive.Clear();
         }
 
         void OnEnemySpawned(EnemyController enemy)

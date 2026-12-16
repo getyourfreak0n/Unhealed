@@ -70,17 +70,20 @@ namespace _Project.Input
 
         void OnDash(InputAction.CallbackContext ctx)
         {
-            if (_player.MoveInput.sqrMagnitude > 0.1f)
+            if (PlayerController.DashUnlocked)
             {
-                if (ctx.performed)
+                if (_player.MoveInput.sqrMagnitude > 0.1f)
                 {
-                    _player.OnDash(true);            
-                }
+                    if (ctx.performed)
+                    {
+                        _player.OnDash(true);            
+                    }
 
-                if (ctx.canceled)
-                {
-                    _player.OnDash(false);
-                }   
+                    if (ctx.canceled)
+                    {
+                        _player.OnDash(false);
+                    }   
+                }    
             }
         }
     }

@@ -35,7 +35,7 @@ namespace _Project.Code.Enemy
             {
                 if (_hasEffect)
                 {
-                    _eventManager.TriggerBlinded();
+                    _eventManager.TriggerBlinded(Random.Range(0,3));
                 }   
                 player.TakeDamage(_damage);
             }

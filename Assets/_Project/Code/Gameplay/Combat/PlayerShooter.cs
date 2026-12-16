@@ -108,11 +108,6 @@ namespace _Project.Code.Gameplay.Combat
             Ray ray = new Ray(crosshair.position, crosshair.forward);
 
             int hits = Physics.RaycastNonAlloc(ray, _raycastHits, 100f, _puzzleLayer);
-
-            if (hits == _raycastHits.Length)
-            { 
-                    Debug.Log("orbbbbb");
-            }
         }
         
         IEnumerator Recoil()

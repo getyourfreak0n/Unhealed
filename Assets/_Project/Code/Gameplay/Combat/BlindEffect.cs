@@ -38,10 +38,13 @@ namespace _Project.Code.Gameplay.Combat
             }
         }
         
-        void OnBlinded()
+        void OnBlinded(int chance)
         {
-            _shotTime = Time.time;
-            _blinded ??= StartCoroutine(BubbleSpawner());
+            if (chance == 0)
+            {
+                _shotTime = Time.time;
+                _blinded ??= StartCoroutine(BubbleSpawner()); 
+            } 
         }
         
         IEnumerator BubbleSpawner() 

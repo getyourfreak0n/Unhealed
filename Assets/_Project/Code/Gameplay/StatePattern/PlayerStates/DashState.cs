@@ -15,6 +15,7 @@ namespace _Project.Code.Gameplay.StatePattern.PlayerStates
         
         public void Enter()
         {
+            _player.Renderer.rendererFeatures[1].SetActive(true);
             _player.StartTime = Time.time;
             _player.CharacterController.detectCollisions = false;
             _player.CharacterController.excludeLayers 
@@ -32,6 +33,7 @@ namespace _Project.Code.Gameplay.StatePattern.PlayerStates
             _player.StopCoroutine(_player.Dash());
             _player.CharacterController.detectCollisions = true;
             _player.CharacterController.excludeLayers = 0;
+            _player.Renderer.rendererFeatures[1].SetActive(false);
 
         }
         

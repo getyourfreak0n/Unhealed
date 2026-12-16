@@ -1,10 +1,10 @@
 using System.Collections;
 using _Project.Code.Audio;
+using _Project.Code.Gameplay.Managers;
 using _Project.Code.Gameplay.StatePattern;
 using _Project.Code.Gameplay.StatePattern.PlayerStates;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.SceneManagement;
 
 namespace _Project.Code.Player
 {
@@ -12,19 +12,22 @@ namespace _Project.Code.Player
     {
         #region References
 
-        [SerializeField] UniversalRendererData _rendererData;
         public CharacterController CharacterController {get; private set;}
+        LevelManager _level;
+        EventManager _event;
         
         // State Machine 
-        public StateMachine StateMachine {get; private set;}
-        public DefaultState DefaultState {get; private set;}
-        public DashState DashState {get; private set;}
+        StateMachine StateMachine;
+        DefaultState DefaultState;
+        DashState DashState;
         
         #endregion
         
         #region SerializedFields
 
+        [SerializeField] public float tripDuration = 4f;
         [SerializeField] private GameObject painHUD;
+        [field:SerializeField] public UniversalRendererData Renderer {get; private set;}
         [SerializeField] private float painTime;
         [field:SerializeField] public float MaxSpeed { get; private set; } = 10f;
         [field:SerializeField] public float Acceleration { get; private set; } = 5f; 
@@ -46,6 +49,7 @@ namespace _Project.Code.Player
         public Vector3 MoveVector {get; set;}
         public float VerticalVelocity {get; set;}
         public Vector3 LastMoveVector {get; set;}
+        public static bool DashUnlocked { get; set; } 
 
         //Look
         public float LookInputX {get; private set;}
@@ -60,10 +64,10 @@ namespace _Project.Code.Player
 
         int _health = 8;
         private Coroutine _pain;
+        Coroutine _trip;
 
         void Awake()
         {
-            DontDestroyOnLoad(gameObject);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             
@@ -71,17 +75,26 @@ namespace _Project.Code.Player
             StateMachine = new StateMachine();
             DefaultState = new DefaultState(this);
             DashState = new DashState(this);
-
+            
             CharacterController = GetComponent<CharacterController>();
         }
 
         void Start()
         {
             _lastDashTime = Time.time;
-            _audioManager = AudioManager.GetInstance();
-            StateMachine.InitializeState(DefaultState);
             
-            //_rendererData.rendererFeatures[1].SetActive(false);
+            _level = LevelManager.GetInstance();
+            _event = EventManager.GetInstance();
+            _audioManager = AudioManager.GetInstance();
+            
+            StateMachine.InitializeState(DefaultState);
+
+            _event.OnBlinded += OnBlinded;
+        }
+
+        void OnDisable()
+        {
+            _event.OnBlinded -= OnBlinded;
         }
 
         void Update()
@@ -114,6 +127,30 @@ namespace _Project.Code.Player
             StateMachine.ChangeState(DefaultState);
         }
 
+        void OnBlinded(int chance)
+        {
+            if (chance == 2)
+            {
+                _trip ??= StartCoroutine(Trippin());
+            }
+        }
+
+        IEnumerator Trippin()
+        {
+            var time =  Time.time;
+            
+            while (Time.time < time + tripDuration)
+            {
+                Renderer.rendererFeatures[2].SetActive(true);
+                
+                yield return null;
+            }
+            
+            Renderer.rendererFeatures[2].SetActive(false);   
+            
+            _trip = null;
+        }
+
         public void OnDash(bool isDashing)
         {
             if (isDashing)
@@ -121,7 +158,7 @@ namespace _Project.Code.Player
                 if (Time.time > _lastDashTime + dashCooldown) 
                 {
                         _lastDashTime = Time.time;
-                        //StateMachine.ChangeState(DashState);
+                        StateMachine.ChangeState(DashState);
                 } 
             }    
         }
@@ -135,7 +172,7 @@ namespace _Project.Code.Player
             
             if (_health <= 0)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                _level.ReloadScene();
             }
         }
 

@@ -1046,11 +1046,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &776180864 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3226421229063308009, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
-  m_PrefabInstance: {fileID: 7505674839042051934}
-  m_PrefabAsset: {fileID: 0}
 --- !u!43 &786125849
 Mesh:
   m_ObjectHideFlags: 0
@@ -1590,7 +1585,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2061467385}
-  - {fileID: 1794494985}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1093623333
@@ -2030,11 +2024,6 @@ PrefabInstance:
 --- !u!1 &1794494979 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2832026267871936892, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
-  m_PrefabInstance: {fileID: 7505674839042051934}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1794494985 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8035355333228439819, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
   m_PrefabInstance: {fileID: 7505674839042051934}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1841761173 stripped
@@ -3070,18 +3059,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 727950231284941742, guid: 3313e5afce76e364ca07122e44ac1917, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 26.9
-      objectReference: {fileID: 0}
-    - target: {fileID: 727950231284941742, guid: 3313e5afce76e364ca07122e44ac1917, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.45
-      objectReference: {fileID: 0}
-    - target: {fileID: 727950231284941742, guid: 3313e5afce76e364ca07122e44ac1917, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 33.5
-      objectReference: {fileID: 0}
     - target: {fileID: 8565216823111539247, guid: 3313e5afce76e364ca07122e44ac1917, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3364,31 +3341,11 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1086105931}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1437492535718064833, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2247754838564374182, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
-      propertyPath: painHUD
-      value: 
-      objectReference: {fileID: 776180864}
-    - target: {fileID: 2247754838564374182, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
-      propertyPath: painTime
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2247754838564374182, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
-      propertyPath: paintTime
-      value: 1.25
-      objectReference: {fileID: 0}
     - target: {fileID: 2832026267871936892, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3226421229063308009, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8035355333228439819, guid: d58c69b5b34812844bec1b90b4e126bb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3504,3 +3461,4 @@ SceneRoots:
   - {fileID: 2542443994445549348}
   - {fileID: 1093623334}
   - {fileID: 1086105931}
+  - {fileID: 7505674839042051934}

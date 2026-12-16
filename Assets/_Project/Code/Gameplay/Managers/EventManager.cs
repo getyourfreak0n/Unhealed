@@ -10,12 +10,18 @@ namespace _Project.Code.Gameplay.Managers
         
         public event Action<EnemyController> EnemySpawned;
         public event Action<EnemyController> EnemyDeath;
-        public event Action OnBlinded;
+        public event Action<int> OnBlinded;
+        public event Action LevelChange;
         
 
-        public void TriggerBlinded()
+        public void TriggerBlinded(int chance)
         {
-            OnBlinded?.Invoke();
+            OnBlinded?.Invoke(chance);
+        }
+
+        public void TriggerLevelChange()
+        {
+            LevelChange?.Invoke();
         }
 
         public void TriggerEnemyDeath(EnemyController enemy)

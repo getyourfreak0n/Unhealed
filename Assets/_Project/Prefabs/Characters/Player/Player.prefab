@@ -276,7 +276,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9333ee840662e874cbfb2f08fec213fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  painHUD: {fileID: 0}
+  painHUD: {fileID: 3226421229063308009}
+  <Renderer>k__BackingField: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
+  painTime: 1.5
   <MaxSpeed>k__BackingField: 10
   <Acceleration>k__BackingField: 5
   <Deceleration>k__BackingField: 5
@@ -765,6 +767,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 94db0e28f8e1d8640a6ada2fd9456103, type: 3}
+--- !u!1 &3226421229063308009 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1670808638415768186, guid: 94db0e28f8e1d8640a6ada2fd9456103, type: 3}
+  m_PrefabInstance: {fileID: 4317098926436255891}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5127365072866175402 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8989578240533913913, guid: 94db0e28f8e1d8640a6ada2fd9456103, type: 3}
