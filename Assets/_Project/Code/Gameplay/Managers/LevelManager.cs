@@ -1,4 +1,3 @@
-using System;
 using _Project.Code.Core;
 using _Project.Code.Gameplay.Combat;
 using UnityEngine.InputSystem;

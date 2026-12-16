@@ -40,6 +40,9 @@ namespace _Project.Code.Gameplay.Combat
         IState _defaultState;
         AudioManager _audioManager;
         
+        readonly RaycastHit[] _raycastHits = new RaycastHit[2];
+        LayerMask _puzzleLayer;
+        
         void Awake()
         {
             StateMachine = new StateMachine();
@@ -48,6 +51,7 @@ namespace _Project.Code.Gameplay.Combat
             _defaultState = _pistolState;
             
             EnemyLayer = LayerMask.GetMask("Enemy");
+            _puzzleLayer =  LayerMask.GetMask("OrbPuzzle");
             Animator = GetComponentInChildren<Animator>();
             _tiltAxis = GetComponentInChildren<CinemachinePanTilt>();
         }
@@ -77,6 +81,7 @@ namespace _Project.Code.Gameplay.Combat
                 shotgun.DamageHitscan();
             }
             
+            PuzzleHitscan();
             EffectsHitscan();
             StartCoroutine(Recoil());
             
@@ -95,6 +100,18 @@ namespace _Project.Code.Gameplay.Combat
                 {
                     damageable.HitVFX(hit.point, hit.normal);
                 }   
+            }
+        }
+
+        void PuzzleHitscan()
+        {
+            Ray ray = new Ray(crosshair.position, crosshair.forward);
+
+            int hits = Physics.RaycastNonAlloc(ray, _raycastHits, 100f, _puzzleLayer);
+
+            if (hits == _raycastHits.Length)
+            { 
+                    Debug.Log("orbbbbb");
             }
         }
         

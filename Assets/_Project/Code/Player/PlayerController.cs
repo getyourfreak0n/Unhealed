@@ -71,7 +71,6 @@ namespace _Project.Code.Player
             DashState = new DashState(this);
 
             CharacterController = GetComponent<CharacterController>();
-            //DontDestroyOnLoad(gameObject);
         }
 
         void Start()
