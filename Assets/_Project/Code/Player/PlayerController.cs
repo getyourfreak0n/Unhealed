@@ -67,7 +67,7 @@ namespace _Project.Code.Player
         Coroutine _trip;
 
         void Awake()
-        {
+        { 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             
@@ -75,6 +75,7 @@ namespace _Project.Code.Player
             StateMachine = new StateMachine();
             DefaultState = new DefaultState(this);
             DashState = new DashState(this);
+            DashUnlocked = false;
             
             CharacterController = GetComponent<CharacterController>();
         }
@@ -115,7 +116,13 @@ namespace _Project.Code.Player
         
         public IEnumerator Dash()
         {
-            _audioManager.PlaySound(dashAudio, 1.1f, 0.55f, 0.8f);
+            _audioManager.PlaySound(new SoundData
+            {
+                clip = dashAudio,
+                volume = 1.1f,
+                lowPitch = 0.55f,
+                highPitch = 0.8f
+            });
 
             while (Time.time < dashTime + StartTime)
             {
@@ -168,7 +175,14 @@ namespace _Project.Code.Player
             _health -= damage;
             
             _pain ??= StartCoroutine(PainHUD());
-            _audioManager.PlaySound(tookDamage, 0.9f, 0.95f, 1.05f);
+            
+            _audioManager.PlaySound( new SoundData
+            {
+                clip = tookDamage,
+                volume = 0.9f,
+                lowPitch = 0.95f,
+                highPitch = 1.05f 
+            });
             
             if (_health <= 0)
             {

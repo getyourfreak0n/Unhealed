@@ -34,7 +34,6 @@ namespace _Project.Code.Gameplay.StatePattern.PlayerStates
             _player.CharacterController.detectCollisions = true;
             _player.CharacterController.excludeLayers = 0;
             _player.Renderer.rendererFeatures[1].SetActive(false);
-
         }
         
         void PlayerRotation()

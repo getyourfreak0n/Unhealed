@@ -16,7 +16,7 @@ MonoBehaviour:
   m_Parent: {fileID: 114350483966674976}
   m_Children:
   - {fileID: 8926484042661614539}
-  m_UIPosition: {x: 431, y: -1462}
+  m_UIPosition: {x: 565, y: -1322}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -51,7 +51,7 @@ MonoBehaviour:
   m_Children:
   - {fileID: 8926484042661614785}
   - {fileID: 8926484042661614847}
-  m_UIPosition: {x: 432, y: -442}
+  m_UIPosition: {x: 552, y: -294}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -154,10 +154,10 @@ MonoBehaviour:
   - title: Minimal
     position:
       serializedVersion: 2
-      x: 406
-      y: -1522
-      width: 476
-      height: 1579
+      x: 526
+      y: -1382
+      width: 490
+      height: 1588
     contents:
     - model: {fileID: 114023846229194376}
       id: 0
@@ -177,7 +177,7 @@ MonoBehaviour:
       x: -263
       y: -1410
       width: 475
-      height: 1292
+      height: 1646
     contents:
     - model: {fileID: 8926484042661615007}
       id: 0
@@ -196,9 +196,9 @@ MonoBehaviour:
   uiBounds:
     serializedVersion: 2
     x: -263
-    y: -1522
-    width: 1145
-    height: 1758
+    y: -1410
+    width: 1279
+    height: 1646
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -429,7 +429,7 @@ MonoBehaviour:
   m_Children:
   - {fileID: 8926484042661614906}
   - {fileID: 8926484042661614795}
-  m_UIPosition: {x: 431, y: -1213}
+  m_UIPosition: {x: 565, y: -1073}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -524,7 +524,7 @@ MonoBehaviour:
     linkedSlots:
     - outputSlot: {fileID: 8926484042661614784}
       inputSlot: {fileID: 8926484042661614540}
-    position: {x: 232.6395, y: -1381.4263}
+    position: {x: 362.4, y: -1232}
     expandedSlots: []
     expanded: 1
     supecollapsed: 0
@@ -1341,7 +1341,7 @@ MonoBehaviour:
   m_Parent: {fileID: 114350483966674976}
   m_Children:
   - {fileID: 8926484042661614923}
-  m_UIPosition: {x: 431, y: -756}
+  m_UIPosition: {x: 566, y: -616}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -3983,7 +3983,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEditor.VFX.Transform, Unity.VisualEffectGraph.Editor,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"position":{"x":0.0,"y":0.0,"z":0.0},"angles":{"x":0.0,"y":0.0,"z":0.0},"scale":{"x":1.0,"y":1.0,"z":1.0}}'
+      m_SerializableObject: '{"position":{"x":0.0,"y":0.0,"z":0.0},"angles":{"x":0.028561176732182504,"y":345.11956787109377,"z":359.5873107910156},"scale":{"x":1.0,"y":1.0,"z":1.0}}'
     m_Space: 0
   m_Property:
     name: FieldTransform

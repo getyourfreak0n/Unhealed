@@ -11,8 +11,7 @@ namespace _Project.Code.Gameplay.Managers
         
         private EventManager _event;
         private List<EnemyController> _enemiesAlive = new List<EnemyController>();
-
-
+        
         void Awake()
         {
             _event = EventManager.GetInstance();

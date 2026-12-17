@@ -155,7 +155,13 @@ namespace _Project.Code.Enemy
 
         public void DamageSFX()
         {
-            _audioManager.PlaySound(_damageClip, 0.5f, 0.3f, 0.5f);
+            _audioManager.PlaySound(new SoundData
+            {
+                clip = _damageClip,
+                volume = 0.5f,
+                lowPitch = 0.3f,
+                highPitch = 0.5f
+            });
         }
 
         public void HitVFX(Vector3 hitPoint, Vector3 hitDirection)

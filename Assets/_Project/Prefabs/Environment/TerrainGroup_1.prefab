@@ -118,6 +118,7 @@ GameObject:
   - component: {fileID: 5486203425582468379}
   - component: {fileID: 281765748625737558}
   - component: {fileID: 5155365153445360565}
+  - component: {fileID: 7047145104103973741}
   m_Layer: 3
   m_Name: TerrainGroup_1
   m_TagString: Untagged
@@ -186,8 +187,20 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 824e09c8c18dd204bb33ab0b743efeac, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 8910d853ce3f09644bf60584b00dc79b, type: 2}
   m_BuildHeightMesh: 0
+--- !u!114 &7047145104103973741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1507459744118592531}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5aa79eaa7ea62f240be1bee9762f5925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TerrainEffects
 --- !u!1 &1789453197889160978
 GameObject:
   m_ObjectHideFlags: 0
@@ -214,7 +227,7 @@ Transform:
   m_GameObject: {fileID: 1789453197889160978}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 87, y: 8.2, z: 246.2}
+  m_LocalPosition: {x: 83.4, y: 9.8, z: 246.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -233,7 +246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifierVolume
   m_SerializedVersion: 0
-  m_Size: {x: 43.9, y: 5.8, z: 25.43}
+  m_Size: {x: 37.3, y: 5.8, z: 25.43}
   m_Center: {x: 0, y: 1, z: 0}
   m_Area: 5
   m_AffectedAgents: ffffffff

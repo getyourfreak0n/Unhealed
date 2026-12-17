@@ -86,7 +86,13 @@ namespace _Project.Code.Gameplay.Combat
             StartCoroutine(Recoil());
             
             Animator.SetTrigger(IsShooting);
-            _audioManager.PlaySound(_weaponsSO[CurrentWeapon].clip, 0.6f, 0.85f, 1.15f );
+            _audioManager.PlaySound(new SoundData
+            {
+                clip = _weaponsSO[CurrentWeapon].clip,
+                volume = 0.6f,
+                lowPitch = 0.85f,
+                highPitch = 1.15f
+            });
         }
         
 
