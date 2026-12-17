@@ -70,7 +70,7 @@ namespace _Project.Input
 
         void OnDash(InputAction.CallbackContext ctx)
         {
-            if (PlayerController.DashUnlocked)
+            if (_player.DashUnlocked)
             {
                 if (_player.MoveInput.sqrMagnitude > 0.1f)
                 {

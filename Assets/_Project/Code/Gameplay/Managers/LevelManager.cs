@@ -1,6 +1,4 @@
 using _Project.Code.Core;
-using _Project.Code.Gameplay.Combat;
-using _Project.Code.Player;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -38,8 +36,6 @@ namespace _Project.Code.Gameplay.Managers
         {
             _event.TriggerLevelChange();
             SceneManager.LoadScene(_levelTwo);
-            PlayerShooter.StateMachine.ChangeState(PlayerShooter.ShotgunState);
-            PlayerController.DashUnlocked = true;
         }
     }
 }

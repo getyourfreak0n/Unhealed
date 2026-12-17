@@ -8,10 +8,18 @@ using UnityEngine;
 
 namespace _Project.Code.Gameplay.Combat
 {
+    public enum Level
+    {
+        LevelOne,
+        LevelTwo
+    }
+    
     public class PlayerShooter : MonoBehaviour
     {
         static readonly int IsShooting = Animator.StringToHash("isShooting");
 
+        [SerializeField] Level _currentLevel;
+        
         //serialized fields
         [field:SerializeField] public Transform crosshair {get; private set;}
         [field:SerializeField] public WeaponsSO[] _weaponsSO { get; set; }
@@ -34,7 +42,7 @@ namespace _Project.Code.Gameplay.Combat
         public float FireDistance {get; set;}
         
         //states
-        public static StateMachine StateMachine;
+        private static StateMachine StateMachine;
         public static ShotgunState ShotgunState;
         PistolState _pistolState;
         IState _defaultState;
@@ -48,7 +56,8 @@ namespace _Project.Code.Gameplay.Combat
             StateMachine = new StateMachine();
             _pistolState = new PistolState(this);
             ShotgunState = new ShotgunState(this);
-            _defaultState = _pistolState;
+            
+            _defaultState = _currentLevel == Level.LevelOne ? _pistolState : ShotgunState;
             
             EnemyLayer = LayerMask.GetMask("Enemy");
             _puzzleLayer =  LayerMask.GetMask("OrbPuzzle");

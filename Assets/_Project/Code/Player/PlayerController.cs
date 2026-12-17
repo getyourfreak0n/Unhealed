@@ -25,6 +25,7 @@ namespace _Project.Code.Player
         
         #region SerializedFields
 
+        [field:SerializeField] public bool DashUnlocked {get; private set;}
         [SerializeField] public float tripDuration = 4f;
         [SerializeField] private GameObject painHUD;
         [field:SerializeField] public UniversalRendererData Renderer {get; private set;}
@@ -49,7 +50,7 @@ namespace _Project.Code.Player
         public Vector3 MoveVector {get; set;}
         public float VerticalVelocity {get; set;}
         public Vector3 LastMoveVector {get; set;}
-        public static bool DashUnlocked { get; set; } 
+         
 
         //Look
         public float LookInputX {get; private set;}
@@ -75,7 +76,6 @@ namespace _Project.Code.Player
             StateMachine = new StateMachine();
             DefaultState = new DefaultState(this);
             DashState = new DashState(this);
-            DashUnlocked = false;
             
             CharacterController = GetComponent<CharacterController>();
         }
