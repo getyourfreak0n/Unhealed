@@ -44,7 +44,8 @@ namespace _Project.Code.Gameplay.Combat.WeaponStates
             {
                 if (hits[i].collider.TryGetComponent(out IEnemy enemy))
                 {
-                    float damage = _player._weaponsSO[_player.CurrentWeapon].damage * _player.DamageBonus;
+                    float damage = _player._weaponsSO[_player.CurrentWeapon].damage +
+                                   _player.EnragedBonus * _player.DamageBonus;
                     enemy.TakeDamage(damage);       
                 }
             }

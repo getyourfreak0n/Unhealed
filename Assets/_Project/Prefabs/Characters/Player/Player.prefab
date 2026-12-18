@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 43.2, y: 38.8}
+  m_AnchoredPosition: {x: 43.2, y: 46.4}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5091554157207280095
@@ -352,6 +352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   _healthText: {fileID: 2690104822888430388}
+  highGround: {fileID: 0}
   <DashUnlocked>k__BackingField: 0
   tripDuration: 4
   painHUD: {fileID: 3226421229063308009}
@@ -367,6 +368,7 @@ MonoBehaviour:
   <MouseRigidity>k__BackingField: 0.03
   dashCooldown: 1.73
   tookDamage: {fileID: 8300000, guid: 1e29e68db735c0649b5d7d91e42707fd, type: 3}
+  battleCry: {fileID: 8300000, guid: fe2c1432556cebc48bf1d6120eb31eb2, type: 3}
 --- !u!114 &4666037685186702911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -497,7 +499,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 183, y: 20}
+  m_AnchoredPosition: {x: 193.8, y: 37.599976}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5972540858860537157
@@ -528,7 +530,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5/5
+  m_text: '
+
 
 '
   m_isRightToLeft: 0
@@ -596,7 +599,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 68.87518, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

@@ -5,6 +5,7 @@ using _Project.Code.Gameplay.StatePattern;
 using _Project.Code.Gameplay.StatePattern.PlayerStates;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
 namespace _Project.Code.Player
@@ -13,7 +14,8 @@ namespace _Project.Code.Player
     {
         #region References
 
-        [SerializeField] private TMP_Text _healthText;
+        [SerializeField] private GameObject welcomeScreen;
+        [SerializeField] private TMP_Text healthText;
         public CharacterController CharacterController {get; private set;}
         LevelManager _level;
         EventManager _event;
@@ -43,6 +45,7 @@ namespace _Project.Code.Player
         [field:SerializeField,Range(0f,0.05f)] public float MouseRigidity { get; private set; }= 0.03f;
         [SerializeField] private float dashCooldown = 0.5f;
         [SerializeField] AudioClip tookDamage;
+        [SerializeField] AudioClip battleCry;
         #endregion
 
         #region Properties
@@ -66,7 +69,8 @@ namespace _Project.Code.Player
         
         #endregion
 
-        int _health = 5;
+        int _maxHealth = 7;
+        int _currentHealth = 7;
         private Coroutine _pain;
         Coroutine _trip;
 
@@ -90,20 +94,32 @@ namespace _Project.Code.Player
             _level = LevelManager.GetInstance();
             _event = EventManager.GetInstance();
             _audioManager = AudioManager.GetInstance();
+            Renderer.rendererFeatures[3].SetActive(false);
+
+            healthText.text = $"{_currentHealth}/{_maxHealth}";
             
             StateMachine.InitializeState(DefaultState);
 
             _event.OnBlinded += OnBlinded;
+            _event.PuzzleCompleted += OnPuzzleCompleted;
         }
 
         void OnDisable()
         {
             _event.OnBlinded -= OnBlinded;
+            _event.PuzzleCompleted -= OnPuzzleCompleted;
         }
 
         void Update()
         { 
+            WelcomeScreen();
+            
             StateMachine._currentState?.FrameUpdate();
+        }
+        
+        void OnPuzzleCompleted()
+        {
+            Enraged();
         }
 
         void OnTriggerEnter(Collider other)
@@ -133,7 +149,39 @@ namespace _Project.Code.Player
         {
             LookInputX = lookInput.x;
         }
-        
+
+        void WelcomeScreen()
+        {
+            if (welcomeScreen == null)
+            {
+                return;
+            }
+            Time.timeScale = 0f;
+            
+            welcomeScreen.SetActive(true);
+
+            if (Keyboard.current.enterKey.wasPressedThisFrame)
+            {
+                Destroy(welcomeScreen);
+                Time.timeScale = 1f;
+            }
+        }
+
+        void Enraged()
+        {
+            _maxHealth = 10;
+            _currentHealth = Mathf.Clamp(_currentHealth += 3, 0, _maxHealth);
+            Renderer.rendererFeatures[3].SetActive(true);
+            healthText.text = $"{_currentHealth}/{_maxHealth}";
+            _audioManager.PlaySound(new SoundData
+            {
+                clip = battleCry,
+                volume = 1f,
+                lowPitch = 0.95f,
+                highPitch = 1.05f
+            });
+        }
+
         public IEnumerator Dash()
         {
             _audioManager.PlaySound(new SoundData
@@ -192,8 +240,8 @@ namespace _Project.Code.Player
 
         public void TakeDamage(int damage)
         {
-            _health -= damage;
-            _healthText.text = $"5/{_health}";
+            _currentHealth -= damage;
+            healthText.text = $"{_currentHealth}/{_maxHealth}";
 
             _pain ??= StartCoroutine(PainHUD());
             
@@ -205,7 +253,7 @@ namespace _Project.Code.Player
                 highPitch = 1.05f 
             });
             
-            if (_health <= 0)
+            if (_currentHealth <= 0)
             {
                 _level.ReloadScene();
             }

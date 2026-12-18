@@ -41,8 +41,9 @@ namespace _Project.Code.Gameplay.Combat
         public float RecoveryTilt {get; set;}
         public float SpreadAmount  {get; set;}
         public float FireDistance {get; set;}
-        public float DamageBonus {get; private set;}
-        
+        public float DamageBonus { get; private set; } = 1f;
+        public float EnragedBonus { get; private set; }
+
         //states
         private static StateMachine StateMachine;
         private static ShotgunState ShotgunState;
@@ -73,6 +74,7 @@ namespace _Project.Code.Gameplay.Combat
             _audioManager = AudioManager.GetInstance();
             _event = EventManager.GetInstance();
             _event.HighGroundCheck += OnHighGroundCheck;
+            _event.PuzzleCompleted += OnPuzzleCompleted;
             
             StateMachine.InitializeState(_defaultState);
         }
@@ -80,8 +82,13 @@ namespace _Project.Code.Gameplay.Combat
         void OnDisable()
         {
             _event.HighGroundCheck -= OnHighGroundCheck;
+            _event.PuzzleCompleted -= OnPuzzleCompleted;
         }
 
+        void OnPuzzleCompleted()
+        {
+            EnragedBonus = 10f;
+        }
         void OnHighGroundCheck(bool check)
         {
             DamageBonus = check ? 1.3f : 1f;

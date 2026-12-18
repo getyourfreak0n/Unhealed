@@ -12,7 +12,7 @@ namespace _Project.Code.Gameplay.Environment
             _levelManager = LevelManager.GetInstance();
         }
 
-        void OnTriggerExit(Collider other)
+        void OnTriggerEnter(Collider other)
         {
             if (other.CompareTag("Player"))
             {

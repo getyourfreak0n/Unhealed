@@ -16,6 +16,7 @@ namespace _Project.Code.Gameplay.Managers
         public event Action<int> OnBlinded;
         public event Action<bool> HighGroundCheck; 
         public event Action LevelChange;
+        public event Action PuzzleCompleted;
         
         public void TriggerHighGroundCheck(bool check)
         {
@@ -29,6 +30,11 @@ namespace _Project.Code.Gameplay.Managers
         public void TriggerOrbCollected(OrbController orb)
         {
             OrbCollected?.Invoke(orb);
+        }
+        
+        public void TriggerPuzzleCompleted()
+        {
+            PuzzleCompleted?.Invoke();
         }
         
         public void TriggerBlinded(int chance)

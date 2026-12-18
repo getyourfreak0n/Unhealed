@@ -1,4 +1,5 @@
 using _Project.Code.Core;
+using UnityEditor;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -8,7 +9,7 @@ namespace _Project.Code.Gameplay.Managers
     {
         int _currentScene;
         private int _levelOne;
-        private readonly int _levelTwo = 1;
+        private readonly int _levelTwo = 2;
 
         EventManager _event;
 
@@ -36,6 +37,20 @@ namespace _Project.Code.Gameplay.Managers
         {
             _event.TriggerLevelChange();
             SceneManager.LoadScene(_levelTwo);
+        }
+        public void NextScene()
+        {
+            _currentScene = SceneManager.GetActiveScene().buildIndex;
+            SceneManager.LoadScene(_currentScene + 1);
+        }
+        
+        public void QuitGame()
+        {
+#if UNITY_EDITOR
+            EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
         }
     }
 }
