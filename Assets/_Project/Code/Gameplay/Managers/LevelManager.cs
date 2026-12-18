@@ -1,6 +1,7 @@
 using _Project.Code.Core;
+#if UNITY_EDITOR
 using UnityEditor;
-using UnityEngine.InputSystem;
+#endif
 using UnityEngine.SceneManagement;
 
 namespace _Project.Code.Gameplay.Managers
@@ -16,14 +17,6 @@ namespace _Project.Code.Gameplay.Managers
         void Start()
         {
             _event = EventManager.GetInstance();
-        }
-
-        void Update()
-        {
-            if (Keyboard.current.hKey.wasPressedThisFrame)
-            {
-                    LevelTwo();
-            }
         }
 
         public void ReloadScene()
@@ -49,7 +42,7 @@ namespace _Project.Code.Gameplay.Managers
 #if UNITY_EDITOR
             EditorApplication.isPlaying = false;
 #else
-        Application.Quit();
+        UnityEngine.Application.Quit();
 #endif
         }
     }

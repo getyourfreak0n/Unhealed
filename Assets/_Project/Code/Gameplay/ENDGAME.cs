@@ -9,6 +9,7 @@ namespace _Project.Code.Gameplay
 
         void Awake()
         {
+            
             _level = LevelManager.GetInstance();
         }
 
