@@ -1,6 +1,7 @@
 using System.Collections;
 using _Project.Code.Audio;
 using _Project.Code.Gameplay.Combat.WeaponStates;
+using _Project.Code.Gameplay.Managers;
 using _Project.Code.Gameplay.StatePattern;
 using _Project.Code.ScriptableObjects.WeaponsSO;
 using Unity.Cinemachine;
@@ -40,10 +41,12 @@ namespace _Project.Code.Gameplay.Combat
         public float RecoveryTilt {get; set;}
         public float SpreadAmount  {get; set;}
         public float FireDistance {get; set;}
+        public float DamageBonus {get; private set;}
         
         //states
         private static StateMachine StateMachine;
-        public static ShotgunState ShotgunState;
+        private static ShotgunState ShotgunState;
+        EventManager _event;
         PistolState _pistolState;
         IState _defaultState;
         AudioManager _audioManager;
@@ -68,7 +71,20 @@ namespace _Project.Code.Gameplay.Combat
         void Start()
         {
             _audioManager = AudioManager.GetInstance();
+            _event = EventManager.GetInstance();
+            _event.HighGroundCheck += OnHighGroundCheck;
+            
             StateMachine.InitializeState(_defaultState);
+        }
+
+        void OnDisable()
+        {
+            _event.HighGroundCheck -= OnHighGroundCheck;
+        }
+
+        void OnHighGroundCheck(bool check)
+        {
+            DamageBonus = check ? 1.3f : 1f;
         }
 
         void Update()
@@ -123,6 +139,16 @@ namespace _Project.Code.Gameplay.Combat
             Ray ray = new Ray(crosshair.position, crosshair.forward);
 
             int hits = Physics.RaycastNonAlloc(ray, _raycastHits, 100f, _puzzleLayer);
+
+            if (hits >= 2)
+            {
+                foreach (var hit in _raycastHits)
+                {
+                    Debug.Log("Fuck yeah!");
+                
+                    Destroy(hit.collider.gameObject);
+                }
+            }
         }
         
         IEnumerator Recoil()

@@ -1,3 +1,4 @@
+using _Project.Code.Gameplay.Managers;
 using UnityEngine;
 
 namespace _Project.Code.Gameplay.Environment
@@ -9,12 +10,24 @@ namespace _Project.Code.Gameplay.Environment
         [SerializeField] float travelSpeed;
 
         int _waypointIndex;
+        EventManager _event;
 
+        void Start()
+        {
+            _event = EventManager.GetInstance();
+            _event.TriggerOrbSpawned(this);
+        }
+        
         void Update()
         {
             PingPong();
         }
-        
+
+        void OnDestroy()
+        {
+            _event.TriggerOrbCollected(this);
+        }
+
         void PingPong()
         {
             if (Vector3.Distance(transform.position, points[_waypointIndex].position) < 0.1f)

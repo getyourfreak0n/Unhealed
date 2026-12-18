@@ -3,6 +3,7 @@ using _Project.Code.Audio;
 using _Project.Code.Gameplay.Managers;
 using _Project.Code.Gameplay.StatePattern;
 using _Project.Code.Gameplay.StatePattern.PlayerStates;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -12,6 +13,7 @@ namespace _Project.Code.Player
     {
         #region References
 
+        [SerializeField] private TMP_Text _healthText;
         public CharacterController CharacterController {get; private set;}
         LevelManager _level;
         EventManager _event;
@@ -25,6 +27,7 @@ namespace _Project.Code.Player
         
         #region SerializedFields
 
+        [SerializeField] GameObject highGround;
         [field:SerializeField] public bool DashUnlocked {get; private set;}
         [SerializeField] public float tripDuration = 4f;
         [SerializeField] private GameObject painHUD;
@@ -63,7 +66,7 @@ namespace _Project.Code.Player
         
         #endregion
 
-        int _health = 8;
+        int _health = 5;
         private Coroutine _pain;
         Coroutine _trip;
 
@@ -102,8 +105,25 @@ namespace _Project.Code.Player
         { 
             StateMachine._currentState?.FrameUpdate();
         }
-        
 
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("HighGround"))
+            {
+                _event.TriggerHighGroundCheck(true);
+                highGround.SetActive(true);
+            }
+        }
+
+        void OnTriggerExit(Collider other)
+        {
+            if (other.CompareTag("HighGround"))
+            {
+                _event.TriggerHighGroundCheck(false);
+                highGround.SetActive(false);
+            }
+        }
+        
         public void GetMoveInput(Vector2 moveInput)
         {
             MoveInput = Vector3.ClampMagnitude(new Vector3(moveInput.x, 0, moveInput.y), 1f);
@@ -173,7 +193,8 @@ namespace _Project.Code.Player
         public void TakeDamage(int damage)
         {
             _health -= damage;
-            
+            _healthText.text = $"5/{_health}";
+
             _pain ??= StartCoroutine(PainHUD());
             
             _audioManager.PlaySound( new SoundData

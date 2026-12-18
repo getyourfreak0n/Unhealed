@@ -10,7 +10,7 @@ namespace _Project.Code.Gameplay.Managers
         [SerializeField] private GameObject portal;
         
         private EventManager _event;
-        private List<EnemyController> _enemiesAlive = new List<EnemyController>();
+        private readonly List<EnemyController> _enemiesAlive = new List<EnemyController>();
         
         void Awake()
         {
@@ -39,14 +39,12 @@ namespace _Project.Code.Gameplay.Managers
         void OnEnemySpawned(EnemyController enemy)
         {
             _enemiesAlive.Add(enemy);
-            Debug.Log(_enemiesAlive.Count);
         }
 
         void OnEnemyDeath(EnemyController enemy)
         {
             _enemiesAlive.Remove(enemy);
-            Debug.Log(_enemiesAlive.Count);
-
+            
             if (_enemiesAlive.Count == 0)
             {
                 if(portal == null)return;

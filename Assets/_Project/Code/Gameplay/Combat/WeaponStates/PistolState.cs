@@ -6,7 +6,7 @@ namespace _Project.Code.Gameplay.Combat.WeaponStates
 {
     public class PistolState : IState
     {
-        PlayerShooter _player;
+        readonly PlayerShooter _player;
 
         public PistolState(PlayerShooter player)
         {
@@ -43,7 +43,7 @@ namespace _Project.Code.Gameplay.Combat.WeaponStates
             { 
                 if (hit.collider.TryGetComponent<IEnemy>(out var enemy))
                 {
-                    float damage = _player._weaponsSO[_player.CurrentWeapon].damage;
+                    float damage = _player._weaponsSO[_player.CurrentWeapon].damage * _player.DamageBonus;
                     
                     switch (hit.distance)
                     {

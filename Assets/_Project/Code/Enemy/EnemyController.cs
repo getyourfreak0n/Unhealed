@@ -24,7 +24,7 @@ namespace _Project.Code.Enemy
         [SerializeField] private GameObject player;
         [SerializeField] private Transform[] firePoints;
 
-        EventManager _eventManager;
+        EventManager _event;
         NavMeshAgent _agent;
         CinemachineImpulseSource _impulse;
         SkinnedMeshRenderer _renderer;
@@ -59,17 +59,17 @@ namespace _Project.Code.Enemy
 
         void Start()
         {
-            _eventManager  = EventManager.GetInstance();
             _audioManager = AudioManager.GetInstance();
-            _eventManager.TriggerEnemySpawned(this);
+            _event  = EventManager.GetInstance();
+            _event.TriggerEnemySpawned(this);
+            
             StatsInitializer();
             RandomizeStats();
-            
             
             StartCoroutine(EnemyPathCheck());
             StartCoroutine(EnemyShotCheck());
         }
-
+        
         IEnumerator EnemyShotCheck()
         {
             WaitForSeconds shotCheckTime = new WaitForSeconds(0.1f);
@@ -127,7 +127,7 @@ namespace _Project.Code.Enemy
             if (_health <= 0f)
             {
                 _isDead = true;
-                _eventManager.TriggerEnemyDeath(this);
+                _event.TriggerEnemyDeath(this);
                 StartCoroutine(OnDeath());
             }
         }
@@ -247,7 +247,7 @@ namespace _Project.Code.Enemy
         {
             _agent.angularSpeed = Random.Range(200f, 350f);
             _agent.stoppingDistance = Random.Range(3f,15f);
-            _agent.radius = Random.Range(1f, 4f);
+            _agent.radius = Random.Range(0.5f, 4f);
             _agent.avoidancePriority = Random.Range(0, 20);
         }
 
